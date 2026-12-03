@@ -31,6 +31,17 @@ class User(BaseModel):
     username: str   # 用户名，字符串类型
     password: str   # 密码，字符串类型
 
+"""
+    出现的问题:
+        1. 浏览器默认是 GET 请求, 不能直接发 POST 请求
+            浏览器地址栏直接输网址回车, 默认一定是 GET, 不能直接发 POST, 否则会得到 405
+        2. 把 post 请求写成 get
+            代码可以正常启动, 不会启动报错
+            但是: user: User 依然告诉 FastAPI: 这个参数要从请求体 body 读取 JSON
+            直接浏览器访问 /login、或者在 /docs 尝试调用: 一般 GET 请求不带请求体, 校验失败,
+            返回 422 Unprocessable Entity, 提示缺少 username、password
+            
+"""
 # 登录接口，POST请求，接收请求体JSON
 @app.post("/login")
 async def login(user: User):

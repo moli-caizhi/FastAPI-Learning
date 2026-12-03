@@ -14,6 +14,14 @@
         8. 异步同步都支持：同一个接口，同步函数、async 异步函数都能写。
 """
 """
+    规范: 用 Restful 框架
+    Restful 框架：基于 HTTP 协议的接口，使用 GET、POST、PUT、DELETE 等方法进行数据交互
+    GET: 查询数据
+    POST: 新增数据
+    PUT: 修改数据
+    DELETE: 删除数据
+"""
+"""
     pip install "fastapi[standard]"
     一条命令把 fastapi 本体 + 服务器 + 常用附带包全装好：
         fastapi

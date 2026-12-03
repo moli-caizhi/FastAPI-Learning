@@ -5,6 +5,11 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
+# 定义新闻模型
+"""
+    模型写的是什么类型, 就要求传什么类型, 对不上就 422 --> 类型注解 str 就是要传 str 类型的数据
+    
+"""
 class News(BaseModel):
     id: int
     title: str
@@ -34,3 +39,6 @@ async def get_news(id: int):
         "content": "新闻内容"
     }
 
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8000)
